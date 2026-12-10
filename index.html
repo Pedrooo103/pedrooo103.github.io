@@ -78,10 +78,26 @@
     <div class="info">
       <p class="type">Loja online</p>
       <h3 id="fragoso-t">F.Fragoso</h3>
-      <p class="desc">Loja de impressão e personalização: cartões de visita, autocolantes, flyers, vestuário e sinalética. Cada produto tem um configurador com pré-visualização, preço imediato com IVA e prazo de produção visível.</p>
-      <ul class="points"><li>Configurador de produto com pré-visualização</li><li>Carrinho, checkout e área de cliente</li><li>Backoffice para encomendas e catálogo</li></ul>
+      <p class="desc">Loja de impressão e personalização: cartões de visita, autocolantes, flyers, vestuário e sinalética. Abre com uma intro em que um laser grava o logótipo numa placa de madeira, e os produtos podem ser rodados em 3D antes de encomendar.</p>
+      <ul class="points"><li>Intro em 3D: um laser grava o logótipo em tempo real</li><li>Modelos 3D dos produtos, que o cliente roda com o rato</li><li>Configurador com preço imediato, carrinho e backoffice</li></ul>
       <p class="tech"><span>Tecnologias</span> PHP 8.2, MariaDB, JavaScript, Three.js</p>
       <button type="button" class="btn ghost" data-gallery="fragoso" data-index="0">Ver as 4 imagens</button>
+    </div>
+    <div class="feature" aria-label="Destaques de F.Fragoso">
+      <figure class="clip wide">
+        <div class="clip-media">
+          <video muted loop playsinline preload="none" poster="media/fragoso-intro.jpg" aria-label="Intro com laser: vídeo sem som"><source src="media/fragoso-intro.webm" type="video/webm"></video>
+          <button type="button" class="clip-toggle" aria-label="Pausar o vídeo Intro com laser" data-label="Intro com laser"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 4.5v11M13 4.5v11"/><path class="i-play" d="M7 4.5l9 5.5-9 5.5z"/></svg></button>
+        </div>
+        <figcaption><b>Intro com laser</b> Ao abrir o site, um laser grava o logótipo numa placa de nogueira, com faíscas e fumo. É uma cena 3D desenhada em tempo real com Three.js, sem vídeo pré-gravado.</figcaption>
+      </figure>
+      <figure class="clip square">
+        <div class="clip-media">
+          <video muted loop playsinline preload="none" poster="media/fragoso-3d.jpg" aria-label="Produtos em 3D: vídeo sem som"><source src="media/fragoso-3d.webm" type="video/webm"></video>
+          <button type="button" class="clip-toggle" aria-label="Pausar o vídeo Produtos em 3D" data-label="Produtos em 3D"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 4.5v11M13 4.5v11"/><path class="i-play" d="M7 4.5l9 5.5-9 5.5z"/></svg></button>
+        </div>
+        <figcaption><b>Produtos em 3D</b> Na página de cada produto, o cliente roda o modelo 3D: caneca, cartões de visita, desdobráveis e flyers, com a arte do próprio produto.</figcaption>
+      </figure>
     </div>
     <ul class="gallery-src" hidden>
       <li data-src="img/fragoso-1.jpg" data-cap="Página inicial"></li>
@@ -308,6 +324,16 @@
   lb.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') show(pos - 1);
     if (e.key === 'ArrowRight') show(pos + 1);
+  });
+  // Vídeos de destaque: tocam só quando estão visíveis; nunca sozinhos com movimento reduzido
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip').forEach(c => {
+    const v = c.querySelector('video'), btn = c.querySelector('.clip-toggle');
+    let paused = still;
+    const sync = () => { c.classList.toggle('is-paused', v.paused); btn.setAttribute('aria-label', (v.paused ? 'Reproduzir' : 'Pausar') + ' o vídeo ' + btn.dataset.label); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    btn.addEventListener('click', () => { paused = !v.paused; if (paused) v.pause(); else v.play(); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !paused) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: 0.35 }).observe(c);
   });
 </script>
 </body>
