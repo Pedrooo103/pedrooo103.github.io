@@ -332,3 +332,8 @@ p { margin: 0; }
   .feature { grid-template-columns: 1fr; }
   .clip.square .clip-media { max-width: 420px; }
 }
+
+/* Vídeo dentro da janela principal de cada projeto */
+.win-wrap { position: relative; }
+.window.big video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--ink); }
+.win-wrap .clip-toggle { top: 2.65rem; }
